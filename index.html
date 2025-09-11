@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AE Script Generator - No-Code After Effects Automation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <h1 class="app-title">⚡ AE Script Generator</h1>
+        </div>
+        <div class="header-center">
+            <div class="workflow-actions">
+                <button class="btn btn--secondary btn--sm" id="clearWorkflow">🗑️ Clear</button>
+                <button class="btn btn--secondary btn--sm" id="saveWorkflow">💾 Save</button>
+                <button class="btn btn--primary btn--sm" id="exportScript">📄 Export .jsx</button>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn btn--outline btn--sm" id="settingsBtn">⚙️ Settings</button>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <!-- Left Sidebar - Template Library -->
+        <aside class="sidebar-left">
+            <div class="sidebar-header">
+                <h3>📚 Template Library</h3>
+                <div class="search-container">
+                    <input type="text" class="form-control" id="templateSearch" placeholder="Search templates...">
+                </div>
+            </div>
+            
+            <div class="template-categories" id="templateCategories">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+
+            <div class="workflow-components">
+                <h4>🔗 Workflow Components</h4>
+                <div class="component-section">
+                    <h5>Triggers</h5>
+                    <div class="component-list" id="triggerComponents">
+                        <!-- Trigger components will be populated -->
+                    </div>
+                </div>
+                <div class="component-section">
+                    <h5>Actions</h5>
+                    <div class="component-list" id="actionComponents">
+                        <!-- Action components will be populated -->
+                    </div>
+                </div>
+                <div class="component-section">
+                    <h5>Conditions</h5>
+                    <div class="component-list" id="conditionComponents">
+                        <!-- Condition components will be populated -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Canvas Area -->
+        <main class="main-canvas">
+            <div class="canvas-header">
+                <div class="canvas-tools">
+                    <button class="btn btn--outline btn--sm" id="zoomIn">🔍+</button>
+                    <button class="btn btn--outline btn--sm" id="zoomOut">🔍-</button>
+                    <button class="btn btn--outline btn--sm" id="fitToScreen">📐 Fit</button>
+                </div>
+                <div class="workflow-status">
+                    <span class="status status--info" id="workflowStatus">No workflow items</span>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <div class="canvas-grid" id="workflowCanvas">
+                    <div class="canvas-placeholder">
+                        <div class="placeholder-content">
+                            <div class="placeholder-icon">🎭</div>
+                            <h3>Start Building Your Workflow</h3>
+                            <p>Drag templates and components from the left panel to create your automation script</p>
+                            <div class="placeholder-tips">
+                                <div class="tip">💡 Tip: Start with a trigger component</div>
+                                <div class="tip">🎯 Connect components to create complex workflows</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel - Properties and Code Preview -->
+        <aside class="sidebar-right">
+            <!-- Properties Panel -->
+            <div class="properties-panel">
+                <div class="panel-header">
+                    <h3>🎛️ Properties</h3>
+                </div>
+                <div class="properties-content" id="propertiesContent">
+                    <div class="no-selection">
+                        <div class="no-selection-icon">👆</div>
+                        <p>Select a workflow item to edit its properties</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Preview Panel -->
+            <div class="code-preview-panel">
+                <div class="panel-header">
+                    <h3>📋 Generated Code</h3>
+                    <button class="btn btn--outline btn--sm" id="copyCode">📋 Copy</button>
+                </div>
+                <div class="code-content">
+                    <pre class="code-display" id="codeDisplay">// Your generated ExtendScript code will appear here
+// Add templates to the canvas to start building your script
+
+function myAfterEffectsScript() {
+    // Script content will be generated based on your workflow
+    alert('Welcome to AE Script Generator!');
+}</pre>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal for Export Options -->
+    <div class="modal hidden" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📄 Export Script</h3>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Script Name</label>
+                    <input type="text" class="form-control" id="scriptName" value="MyAEScript" placeholder="Enter script name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="scriptDescription" rows="3" placeholder="Brief description of what this script does"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Export Options</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="includeComments" checked> Include comments</label>
+                        <label><input type="checkbox" id="minifyCode"> Minify code</label>
+                        <label><input type="checkbox" id="addHeader" checked> Add header information</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" id="cancelExport">Cancel</button>
+                <button class="btn btn--primary" id="downloadScript">📄 Download .jsx</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <div class="toast-content">
+            <span class="toast-message"></span>
+            <button class="toast-close">✕</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
