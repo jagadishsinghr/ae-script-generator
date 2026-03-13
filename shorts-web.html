@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PositiveSoch24x7 Shorts Script Web App</title>
+  <link rel="stylesheet" href="shorts-web.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🎬 PositiveSoch24x7 Script Builder</h1>
+      <p>Create a 20–25 second YouTube Shorts life-lesson story from uploaded source notes.</p>
+    </header>
+
+    <section class="card form-grid">
+      <label>
+        Life Lesson Topic
+        <input id="topic" type="text" placeholder="e.g., Respect your parents before it's too late" />
+      </label>
+
+      <label>
+        Upload Source Files (.txt, .md)
+        <input id="sourceFiles" type="file" multiple accept=".txt,.md,.json,.csv" />
+      </label>
+
+      <button id="generateBtn">Generate Shorts Script</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Prompt Used</div>
+      <pre id="promptOutput"></pre>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Generated Script</div>
+      <div id="scriptOutput" class="script-output"></div>
+      <div class="actions">
+        <button id="copyBtn">Copy Script</button>
+        <button id="downloadBtn">Download JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="shorts-web.js"></script>
+</body>
+</html>
